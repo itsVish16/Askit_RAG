@@ -1,29 +1,26 @@
-# Local configuration and recovery copies
+# Environment and secrets
 .env
 .env.*
 !.env.example
-/.askit-recovery-*/
+
+# OS
 .DS_Store
 
-# Python / packaging
-.venv
+# Python
+.venv/
 .python-version
 __pycache__/
-*.pyc
+*.py[cod]
 .ruff_cache/
 .pytest_cache/
 
-# Model caches
+# Node / Frontend
+node_modules/
+.next/
+
+# Model caches & local data
 .cache/
 huggingface_cache/
-
-# Generated design previews
-/.archify/
-
-# Uploads, benchmarks, caches and local databases
-/backend/data/
-/data/
-*.sqlite
-*.sqlite-*
-*.db
-*.db-*
+data/
+*.sqlite*
+*.db*
