@@ -5,6 +5,7 @@ from functools import lru_cache
 
 from openai import OpenAI
 from src.config import (
+    DISABLE_LOCAL_MODELS,
     EMBEDDING_MODEL_NAME,
     EMBEDDING_PROVIDER,
     NEBIUS_API_KEY,
@@ -167,6 +168,11 @@ def get_embedder(
     prov = (provider or EMBEDDING_PROVIDER).strip().lower()
     if prov in {"nebius", "api", "cloud"}:
         return NebiusAPIEmbedder(model_name=model_name)
+    if DISABLE_LOCAL_MODELS:
+        raise RuntimeError(
+            "Local embedding models are disabled on this server (DISABLE_LOCAL_MODELS=true). "
+            "Use EMBEDDING_PROVIDER=nebius."
+        )
     return BGEM3Embedder(model_name=model_name)
 
 

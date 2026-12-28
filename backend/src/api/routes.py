@@ -8,7 +8,7 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from fastapi.responses import StreamingResponse
 from src.api.auth import get_current_user, get_optional_user
-from src.config import PDF_DIR, RUNS_DIR, S3_PRESIGN_EXPIRES
+from src.config import BENCHMARKS_DIR, PDF_DIR, RUNS_DIR, S3_PRESIGN_EXPIRES
 from src.db.jobs import create_job, get_job, list_jobs, update_job
 from src.queue.sqs import is_sqs_configured, publish_ingestion_job
 from src.schemas import (
@@ -81,13 +81,14 @@ def get_benchmarks() -> dict:
     """Public read-only verified benchmark summaries (FinanceBench-150 + safety eval)."""
 
     def _load(name: str) -> dict | None:
-        path = RUNS_DIR / f"{name}.json"
-        if not path.exists():
-            return None
-        try:
-            return json.loads(path.read_text())
-        except Exception:
-            return None
+        for base in (RUNS_DIR, BENCHMARKS_DIR):
+            path = base / f"{name}.json"
+            if path.exists():
+                try:
+                    return json.loads(path.read_text())
+                except Exception:
+                    return None
+        return None
 
     run_names = [
         "e0-baseline",

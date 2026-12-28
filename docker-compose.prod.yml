@@ -10,6 +10,12 @@ services:
     environment:
       AUTH_DB_PATH: /app/data/users.sqlite
       ENV: prod
+      DISABLE_LOCAL_MODELS: "true"
+      USE_MARKDOWN_TABLES: "false"
+      EMBEDDING_PROVIDER: nebius
+      LLM_PROVIDER: cloud
+      RERANKER_MODE: fireworks
+      HF_HUB_OFFLINE: "1"
     volumes:
       - askit_data:/app/data
     mem_limit: 768m
@@ -33,6 +39,12 @@ services:
     environment:
       AUTH_DB_PATH: /app/data/users.sqlite
       ENV: prod
+      DISABLE_LOCAL_MODELS: "true"
+      USE_MARKDOWN_TABLES: "false"
+      EMBEDDING_PROVIDER: nebius
+      LLM_PROVIDER: cloud
+      RERANKER_MODE: fireworks
+      HF_HUB_OFFLINE: "1"
     volumes:
       - askit_data:/app/data
     mem_limit: 512m

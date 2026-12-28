@@ -8,7 +8,6 @@ import tempfile
 import threading
 from pathlib import Path
 
-import pymupdf4llm
 from src.config import PDF_DIR, PROCESSED_DIR
 
 CACHE_PATH = PROCESSED_DIR / "page_markdown_cache.json"
@@ -63,6 +62,8 @@ def render_page_markdown(doc_name: str, page_number: int) -> str | None:
         if key in cache:
             return cache[key]
         try:
+            import pymupdf4llm
+
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 md = pymupdf4llm.to_markdown(
                     str(pdf_path),

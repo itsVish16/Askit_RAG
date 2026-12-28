@@ -7,6 +7,7 @@ from functools import lru_cache
 
 import httpx
 from src.config import (
+    DISABLE_LOCAL_MODELS,
     FIREWORKS_API_KEY,
     FIREWORKS_RERANK_MODEL,
     FIREWORKS_RERANK_URL,
@@ -88,6 +89,11 @@ class LocalCrossEncoderReranker:
 
 @lru_cache(maxsize=2)
 def get_local_reranker(model_name: str = LOCAL_RERANKER_MODEL) -> LocalCrossEncoderReranker:
+    if DISABLE_LOCAL_MODELS:
+        raise RuntimeError(
+            "Local reranker models are disabled on this server (DISABLE_LOCAL_MODELS=true). "
+            "Use RERANKER_MODE=fireworks."
+        )
     return LocalCrossEncoderReranker(model_name=model_name)
 
 

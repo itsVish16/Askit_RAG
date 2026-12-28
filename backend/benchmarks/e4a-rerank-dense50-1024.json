@@ -1,0 +1,22 @@
+{
+  "experiment_name": "e4a-rerank-dense50-1024",
+  "dataset": "financebench-15docs-v1",
+  "collection": "financebench_e1_1024",
+  "stage1": "dense",
+  "pool_k": 50,
+  "auto_filter": true,
+  "top_k": 5,
+  "retrieval_only": false,
+  "avg_scores": {
+    "correctness": 0.8,
+    "faithfulness": 0.9,
+    "hit_at_10": 0.8333,
+    "hit_at_5": 0.8167,
+    "mrr_at_10": 0.6415,
+    "mrr_at_5": 0.6392,
+    "precision_at_10": 0.0956,
+    "precision_at_5": 0.1833,
+    "recall_at_10": 0.8139,
+    "recall_at_5": 0.7889
+  }
+}

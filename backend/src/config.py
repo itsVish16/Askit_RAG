@@ -18,6 +18,12 @@ MANIFEST_PATH = PROCESSED_DIR / "subset_manifest.json"
 FULL150_PATH = PROCESSED_DIR / "financebench_full150.jsonl"
 FULL150_MANIFEST_PATH = PROCESSED_DIR / "full150_manifest.json"
 RUNS_DIR = DATA_DIR / "runs"
+BENCHMARKS_DIR = BACKEND_DIR / "benchmarks"
+
+# Hard guard for lean cloud/EC2 deployments without torch/transformers/local weights.
+DISABLE_LOCAL_MODELS = os.getenv("DISABLE_LOCAL_MODELS", "false").strip().lower() in {
+    "1", "true", "yes",
+}
 
 # Embedding model provider: "nebius" (default API, Qwen3-Embedding-8B) or "local" (BAAI/bge-m3 on MPS)
 EMBEDDING_PROVIDER = os.getenv("EMBEDDING_PROVIDER", "nebius").strip().lower()
