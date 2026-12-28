@@ -84,7 +84,7 @@ export function DocumentSidebar({
     <aside className="flex h-full w-[284px] shrink-0 flex-col border-r border-white/[0.07] bg-obsidian-900">
       {/* Header */}
       <div className="flex h-14 items-center justify-between px-4">
-        <BrandMark href="/" size="sm" />
+        <BrandMark href="/chat" size="sm" />
         <div className="flex items-center gap-1">
           {onCloseMobile && (
             <button

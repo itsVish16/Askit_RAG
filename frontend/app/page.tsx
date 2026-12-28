@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -14,6 +15,7 @@ import {
   Zap,
 } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
+import { getSession, getToken } from "@/lib/auth";
 
 // All metrics below come directly from saved backend/data/runs/full150-v3-k10.json
 // and backend/data/runs/safety-eval.json (zero mixed runs).
@@ -116,6 +118,13 @@ const CAPABILITIES = [
 ];
 
 export default function LandingPage() {
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    const user = getSession();
+    setSignedIn(Boolean(getToken() && user && user.id !== "guest"));
+  }, []);
+
   return (
     <div className="relative min-h-screen bg-obsidian-950 text-ivory-100">
       <div className="pointer-events-none fixed inset-0 bg-hero-glow opacity-85" />
@@ -139,19 +148,31 @@ export default function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link
-              href="/login"
-              className="rounded-lg px-3.5 py-2 text-sm text-ivory-200 transition hover:bg-white/[0.05] hover:text-ivory-50"
-            >
-              Sign in
-            </Link>
-            <Link
-              href="/register"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-champagne-400/50 bg-gradient-to-b from-champagne-300 to-champagne-500 px-4 py-2 text-sm font-medium text-obsidian-950 shadow-glow transition hover:brightness-110"
-            >
-              Get started
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            {signedIn ? (
+              <Link
+                href="/chat"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-champagne-400/50 bg-gradient-to-b from-champagne-300 to-champagne-500 px-4 py-2 text-sm font-medium text-obsidian-950 shadow-glow transition hover:brightness-110"
+              >
+                Open workspace
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="rounded-lg px-3.5 py-2 text-sm text-ivory-200 transition hover:bg-white/[0.05] hover:text-ivory-50"
+                >
+                  Sign in
+                </Link>
+                <Link
+                  href="/register"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-champagne-400/50 bg-gradient-to-b from-champagne-300 to-champagne-500 px-4 py-2 text-sm font-medium text-obsidian-950 shadow-glow transition hover:brightness-110"
+                >
+                  Get started
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </header>

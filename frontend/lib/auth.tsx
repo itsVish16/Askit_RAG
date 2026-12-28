@@ -108,6 +108,7 @@ export function startGuestSession(): AskitUser {
     email: "guest@askit.local",
     createdAt: new Date().toISOString(),
   };
+  window.localStorage.removeItem(TOKEN_KEY);
   window.localStorage.setItem(SESSION_KEY, JSON.stringify(guest));
   return guest;
 }
