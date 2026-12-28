@@ -1,0 +1,54 @@
+# Lightweight local Langfuse v2 stack for 16 GB RAM / limited-disk development.
+# Reuses your already-pulled `postgres:16-alpine` image (no ClickHouse/MinIO overhead).
+# Runs on http://localhost:3001 so it never collides with Next.js on :3000.
+# For multi-node production deployments, upgrade to Langfuse v3 (Postgres + ClickHouse + Redis + S3).
+
+services:
+  langfuse-db:
+    image: postgres:16-alpine
+    container_name: askit-langfuse-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${LANGFUSE_DB_PASSWORD:-postgres}
+      POSTGRES_DB: langfuse
+    volumes:
+      - langfuse_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    mem_limit: 512m
+
+  langfuse-web:
+    image: langfuse/langfuse:2
+    container_name: askit-langfuse
+    restart: unless-stopped
+    depends_on:
+      langfuse-db:
+        condition: service_healthy
+    ports:
+      - "3001:3000"
+    environment:
+      DATABASE_URL: postgresql://postgres:${LANGFUSE_DB_PASSWORD:-postgres}@langfuse-db:5432/langfuse
+      NEXTAUTH_URL: http://localhost:3001
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET:-local-dev-nextauth-secret-change-in-prod}
+      SALT: ${LANGFUSE_SALT:-local-dev-salt-change-in-prod}
+      ENCRYPTION_KEY: ${LANGFUSE_ENCRYPTION_KEY:-0000000000000000000000000000000000000000000000000000000000000000}
+      TELEMETRY_ENABLED: "false"
+      LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "false"
+      # Auto-provision a local dev org, project, user, and API keys on first boot.
+      LANGFUSE_INIT_ORG_ID: askit-org
+      LANGFUSE_INIT_ORG_NAME: Askit RAG
+      LANGFUSE_INIT_PROJECT_ID: askit-rag
+      LANGFUSE_INIT_PROJECT_NAME: Askit RAG Local
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-pk-lf-askit-local}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-sk-lf-askit-local}
+      LANGFUSE_INIT_USER_EMAIL: ${LANGFUSE_ADMIN_EMAIL:-admin@askit.local}
+      LANGFUSE_INIT_USER_NAME: Vishal
+      LANGFUSE_INIT_USER_PASSWORD: ${LANGFUSE_ADMIN_PASSWORD:-askitlocal123}
+    mem_limit: 768m
+
+volumes:
+  langfuse_pgdata:

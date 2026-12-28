@@ -2,6 +2,9 @@
 .env
 .env.*
 !.env.example
+.jwt_secret
+*.pem
+*.key
 
 # OS
 .DS_Store
@@ -17,10 +20,13 @@ __pycache__/
 # Node / Frontend
 node_modules/
 .next/
+*.tsbuildinfo
+out/
 
-# Model caches & local data
+# Model caches & local data (PDFs, SQLite DBs, local secrets, run caches)
 .cache/
 huggingface_cache/
 data/
 *.sqlite*
 *.db*
+*.log

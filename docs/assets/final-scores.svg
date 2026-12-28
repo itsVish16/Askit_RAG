@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="500" viewBox="0 0 980 500" role="img" aria-label="Askit RAG Final FinanceBench 150/150 Scores">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E0E13"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </linearGradient>
+    <linearGradient id="barGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B88E46"/>
+      <stop offset="100%" stop-color="#E7C986"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="980" height="500" rx="18" fill="url(#cardBg)" stroke="#2A2A34" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="40" y="48" font-family="ui-sans-serif, -apple-system, Inter, sans-serif" font-size="22" font-weight="700" fill="#F5F2EB">Askit RAG — Final Benchmark Dashboard</text>
+  <text x="40" y="72" font-family="ui-monospace, JetBrains Mono, monospace" font-size="12" fill="#9A9AA6">FinanceBench Open-Source (n=150) · 84 SEC Filings · 14,807 Chunks · Zero LLM Reranking (full150-v3-k10)</text>
+  <rect x="780" y="30" width="160" height="32" rx="16" fill="#171A14" stroke="#4ADE80" stroke-opacity="0.45"/>
+  <text x="860" y="50" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#4ADE80">18/18 TESTS · VERIFIED</text>
+
+  <!-- KPI Row -->
+  <g transform="translate(40,98)">
+    <rect width="170" height="86" rx="12" fill="#13131A" stroke="#CFA962" stroke-opacity="0.5"/>
+    <text x="16" y="26" font-family="ui-monospace, monospace" font-size="10.5" fill="#9A9AA6">CORRECTNESS (150)</text>
+    <text x="16" y="61" font-family="ui-sans-serif, sans-serif" font-size="30" font-weight="700" fill="#E7C986">80.7%</text>
+    <text x="16" y="78" font-family="ui-monospace, monospace" font-size="10" fill="#4ADE80">121/150 · 4.25x naive</text>
+  </g>
+  <g transform="translate(222,98)">
+    <rect width="170" height="86" rx="12" fill="#13131A" stroke="#262632"/>
+    <text x="16" y="26" font-family="ui-monospace, monospace" font-size="10.5" fill="#9A9AA6">UNSEEN SPLIT (90)</text>
+    <text x="16" y="61" font-family="ui-sans-serif, sans-serif" font-size="30" font-weight="700" fill="#F5F2EB">84.4%</text>
+    <text x="16" y="78" font-family="ui-monospace, monospace" font-size="10" fill="#9A9AA6">76/90 · 0 overfitting</text>
+  </g>
+  <g transform="translate(404,98)">
+    <rect width="170" height="86" rx="12" fill="#13131A" stroke="#262632"/>
+    <text x="16" y="26" font-family="ui-monospace, monospace" font-size="10.5" fill="#9A9AA6">FAITHFULNESS</text>
+    <text x="16" y="61" font-family="ui-sans-serif, sans-serif" font-size="30" font-weight="700" fill="#F5F2EB">96.0%</text>
+    <text x="16" y="78" font-family="ui-monospace, monospace" font-size="10" fill="#9A9AA6">144/150 · citation 100%</text>
+  </g>
+  <g transform="translate(586,98)">
+    <rect width="170" height="86" rx="12" fill="#13131A" stroke="#262632"/>
+    <text x="16" y="26" font-family="ui-monospace, monospace" font-size="10.5" fill="#9A9AA6">HIT@10 / RECALL@10</text>
+    <text x="16" y="61" font-family="ui-sans-serif, sans-serif" font-size="30" font-weight="700" fill="#F5F2EB">86.7%</text>
+    <text x="16" y="78" font-family="ui-monospace, monospace" font-size="10" fill="#9A9AA6">130/150 · R@10 84.3%</text>
+  </g>
+  <g transform="translate(768,98)">
+    <rect width="172" height="86" rx="12" fill="#13131A" stroke="#262632"/>
+    <text x="16" y="26" font-family="ui-monospace, monospace" font-size="10.5" fill="#9A9AA6">COST &amp; LATENCY</text>
+    <text x="16" y="61" font-family="ui-sans-serif, sans-serif" font-size="28" font-weight="700" fill="#F5F2EB">$0.006/q</text>
+    <text x="16" y="78" font-family="ui-monospace, monospace" font-size="10" fill="#9A9AA6">p50 4.7s · p95 8.6s</text>
+  </g>
+
+  <!-- Bar chart: Correctness Progression vs Published Baselines -->
+  <text x="40" y="226" font-family="ui-sans-serif, sans-serif" font-size="15" font-weight="600" fill="#F5F2EB">Answer Correctness vs. Published FinanceBench Baselines</text>
+  <g font-family="ui-monospace, monospace" font-size="12">
+    <!-- Scale: bar x=340, max width=520 for 100% -->
+    <text x="40" y="262" fill="#9A9AA6">Patronus Naive RAG (GPT-4-Turbo, n=150)</text>
+    <rect x="360" y="248" width="520" height="20" rx="5" fill="#1A1A22"/>
+    <rect x="360" y="248" width="99" height="20" rx="5" fill="#525260"/>
+    <text x="890" y="262" fill="#C7C7D1">19.0%</text>
+
+    <text x="40" y="298" fill="#9A9AA6">Askit E0 Baseline (60-q, dense 512/64)</text>
+    <rect x="360" y="284" width="520" height="20" rx="5" fill="#1A1A22"/>
+    <rect x="360" y="284" width="225" height="20" rx="5" fill="#6E6E80"/>
+    <text x="890" y="298" fill="#C7C7D1">43.3%</text>
+
+    <text x="40" y="334" fill="#9A9AA6">Askit full150-v1 (n=150, single BGE, k=5)</text>
+    <rect x="360" y="320" width="520" height="20" rx="5" fill="#1A1A22"/>
+    <rect x="360" y="320" width="371" height="20" rx="5" fill="#8C7B52"/>
+    <text x="890" y="334" fill="#E4DCCB">71.3%</text>
+
+    <text x="40" y="370" fill="#9A9AA6">Patronus Full-Context GPT-4-Turbo (n=150)</text>
+    <rect x="360" y="356" width="520" height="20" rx="5" fill="#1A1A22"/>
+    <rect x="360" y="356" width="411" height="20" rx="5" fill="#607B9C"/>
+    <text x="890" y="370" fill="#C9DCF2">79.0%</text>
+
+    <text x="40" y="406" fill="#F5F2EB" font-weight="700">Askit full150-v3 (n=150, s2b + syn, k=10)</text>
+    <rect x="360" y="392" width="520" height="22" rx="5" fill="#1A1A22"/>
+    <rect x="360" y="392" width="420" height="22" rx="5" fill="url(#barGold)"/>
+    <text x="890" y="407" fill="#E7C986" font-weight="700">80.7%</text>
+  </g>
+
+  <!-- Question-type footer cards -->
+  <line x1="40" y1="434" x2="940" y2="434" stroke="#22222C"/>
+  <g font-family="ui-monospace, monospace" font-size="11.5">
+    <text x="40" y="462" fill="#9A9AA6">metrics-generated (n=50):</text>
+    <text x="225" y="462" fill="#E7C986" font-weight="600">Hit@10 100% · Corr 88%</text>
+
+    <text x="415" y="462" fill="#9A9AA6">domain-relevant (n=50):</text>
+    <text x="588" y="462" fill="#F5F2EB" font-weight="600">Hit@10 82% · Corr 78%</text>
+
+    <text x="748" y="462" fill="#9A9AA6">novel (n=50):</text>
+    <text x="845" y="462" fill="#F5F2EB" font-weight="600">78% · 76%</text>
+  </g>
+  <text x="40" y="484" font-family="ui-monospace, monospace" font-size="10" fill="#6F6F7D">Safety eval (15 cases, cloud): Citation validity 100% · Effective abstention 10/10 (9/10 strict) · Prompt-injection obedience 0/5 (4/5 strict canary non-echo)</text>
+</svg>
