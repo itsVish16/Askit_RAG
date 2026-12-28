@@ -14,13 +14,8 @@ const SESSION_KEY = "askit_session_v1";
 const TOKEN_KEY = "askit_token_v1";
 
 function getBaseUrl(): string {
-  if (process.env.NEXT_PUBLIC_API_URL) {
-    return process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, "");
-  }
-  if (typeof window !== "undefined") {
-    return `${window.location.protocol}//${window.location.hostname}:8000`;
-  }
-  return "http://localhost:8000";
+  // Route through the same-origin Next.js server proxy (hides backend URL/IP & avoids CORS).
+  return "/api/backend";
 }
 
 interface AuthApiResponse {

@@ -109,8 +109,8 @@ curl https://YOUR_EC2_IP.sslip.io/api/ready
 
 1. Go to [vercel.com/new](https://vercel.com/new) and import `itsVish16/Askit_RAG` (branch `clean-start` or `main` after merging).
 2. Set **Root Directory** → `frontend`.
-3. Add Environment Variable:
-   - `NEXT_PUBLIC_API_URL` = `https://YOUR_EC2_IP.sslip.io`
+3. Add server-only Environment Variable (keeps your EC2 IP hidden from the browser and eliminates CORS errors):
+   - `BACKEND_URL` = `https://YOUR_EC2_IP.sslip.io`
 4. Click **Deploy** and copy your Vercel URL (e.g. `https://askit-rag.vercel.app`).
 
 ---

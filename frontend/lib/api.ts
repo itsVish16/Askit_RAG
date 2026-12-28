@@ -9,13 +9,9 @@ import type {
 } from "./types";
 
 function getBaseUrl(): string {
-  if (process.env.NEXT_PUBLIC_API_URL) {
-    return process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, "");
-  }
-  if (typeof window !== "undefined") {
-    return `${window.location.protocol}//${window.location.hostname}:8000`;
-  }
-  return "http://localhost:8000";
+  // Always call the same-origin Next.js server proxy so the backend URL/IP
+  // never leaks to browsers and cross-origin CORS issues are eliminated.
+  return "/api/backend";
 }
 
 function authHeaders(extra?: Record<string, string>): Record<string, string> {
