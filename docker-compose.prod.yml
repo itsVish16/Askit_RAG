@@ -1,0 +1,63 @@
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: askit-api
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      AUTH_DB_PATH: /app/data/users.sqlite
+      ENV: prod
+    volumes:
+      - askit_data:/app/data
+    mem_limit: 768m
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: askit-worker
+    restart: unless-stopped
+    command: ["python", "-u", "-m", "src.worker"]
+    env_file:
+      - ./backend/.env
+    environment:
+      AUTH_DB_PATH: /app/data/users.sqlite
+      ENV: prod
+    volumes:
+      - askit_data:/app/data
+    mem_limit: 512m
+    depends_on:
+      - api
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: askit-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?Set API_DOMAIN (e.g. 13.232.x.x.sslip.io) before starting}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 128m
+
+volumes:
+  askit_data:
+  caddy_data:
+  caddy_config:

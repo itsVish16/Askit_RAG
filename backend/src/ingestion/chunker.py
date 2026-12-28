@@ -1,12 +1,16 @@
+"""Token-based sliding-window PDF page chunker (uses lightweight `tokenizers`, no torch)."""
+
 from functools import lru_cache
 from pathlib import Path
 
 
 @lru_cache(maxsize=4)
 def get_tokenizer(model_name: str = "BAAI/bge-m3"):
-    from transformers import AutoTokenizer
+    from huggingface_hub import hf_hub_download
+    from tokenizers import Tokenizer
 
-    return AutoTokenizer.from_pretrained(model_name)
+    path = hf_hub_download(repo_id=model_name, filename="tokenizer.json")
+    return Tokenizer.from_file(path)
 
 
 def chunk_pages(
@@ -28,15 +32,12 @@ def chunk_pages(
         if not page["text"].strip():
             continue
 
-        tokens = tokenizer.encode(page["text"], add_special_tokens=False)
+        encoded = tokenizer.encode(page["text"], add_special_tokens=False)
+        token_ids = encoded.ids
 
-        for start in range(0, len(tokens), step):
-            end = min(start + chunk_size, len(tokens))
-
-            chunk_text = tokenizer.decode(
-                tokens[start:end],
-                skip_special_tokens=True,
-            )
+        for start in range(0, len(token_ids), step):
+            end = min(start + chunk_size, len(token_ids))
+            chunk_text = tokenizer.decode(token_ids[start:end], skip_special_tokens=True)
 
             chunks.append({
                 "chunk_id": f"{page['doc_name']}_{page['page_number']}_{start}",
@@ -46,7 +47,7 @@ def chunk_pages(
                 "token_count": end - start,
             })
 
-            if end == len(tokens):
+            if end == len(token_ids):
                 break
 
     return chunks
@@ -58,7 +59,6 @@ if __name__ == "__main__":
     pdf_path = Path(__file__).resolve().parents[2] / "data/raw/pdf/3M_2018_10K.pdf"
     pages = parse_pdf(pdf_path)
     chunks = chunk_pages(pages)
-
-    print("Total pages:", len(pages))
-    print("Total chunks:", len(chunks))
+    print(f"Total pages: {len(pages)}")
+    print(f"Total chunks: {len(chunks)}")
     print(chunks[0])
